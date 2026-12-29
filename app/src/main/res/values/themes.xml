@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.ShengJingRadio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#08070B</item>
+    </style>
+</resources>

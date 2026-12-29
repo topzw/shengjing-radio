@@ -1,0 +1,427 @@
+package com.shengjing.radio.data
+
+data class Station(
+    val id: String,
+    val name: String,
+    val region: String,
+    val regionCode: String,
+    val freq: String,
+    val format: String,
+    val bitrateLabel: String,
+    val bitrateNum: Int?,
+    val category: String,
+    val desc: String,
+    val url: String,
+    val backupUrl: String? = null
+)
+
+object StationRepository {
+    val stations: List<Station> = listOf(
+        // 新加坡 (4)
+        Station(
+            id = "sg-capital958",
+            name = "CAPITAL 958 城市频道",
+            region = "新加坡",
+            regionCode = "SG",
+            freq = "FM 95.8",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "新闻资讯",
+            desc = "新传媒旗下纯华语新闻资讯台，全天新闻播报、时事评论与少量方言节目。",
+            url = "https://playerservices.streamtheworld.com/api/livestream-redirect/CAPITAL958FMAAC_SC"
+        ),
+        Station(
+            id = "sg-love972",
+            name = "LOVE 972 最爱频道",
+            region = "新加坡",
+            regionCode = "SG",
+            freq = "FM 97.2",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "生活谈话",
+            desc = "主打健康保健、生活常识与娱乐谈话，穿插 90 年代至今流行华语金曲。",
+            url = "https://playerservices.streamtheworld.com/api/livestream-redirect/LOVE972FMAAC_SC"
+        ),
+        Station(
+            id = "sg-ufm1003",
+            name = "UFM 100.3",
+            region = "新加坡",
+            regionCode = "SG",
+            freq = "FM 100.3",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "资讯金曲",
+            desc = "新报业媒体中文电台，整点新闻及生活保健资讯搭配听众票选好歌。",
+            url = "https://playerservices.streamtheworld.com/api/livestream-redirect/UFM_1003AAC_SC"
+        ),
+        Station(
+            id = "sg-hao963",
+            name = "96.3 好FM",
+            region = "新加坡",
+            regionCode = "SG",
+            freq = "FM 96.3",
+            format = "MP3",
+            bitrateLabel = "动态 / MP3",
+            bitrateNum = null,
+            category = "生活理财",
+            desc = "生活、健康、理财短专题与经典怀旧金曲结合的综合资讯电台。",
+            url = "https://playerservices.streamtheworld.com/api/livestream-redirect/HAO_963.mp3",
+            backupUrl = "http://playerservices.streamtheworld.com/api/livestream-redirect/HAO_963AAC.aac"
+        ),
+
+        // 台湾 (10)
+        Station(
+            id = "tw-bcc-news",
+            name = "中廣新聞網 BCC News Radio",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "NEWS",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "专业新闻",
+            desc = "台湾专业广播新闻频道，以即时新闻播报与深度新闻话题节目为主。",
+            url = "https://stream.rcs.revma.com/78fm9wyy2tzuv"
+        ),
+        Station(
+            id = "tw-news98",
+            name = "九八新聞台 News98",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 98.1",
+            format = "M4A",
+            bitrateLabel = "动态 / M4A",
+            bitrateNum = null,
+            category = "新闻谈话",
+            desc = "大台北地区知名的全天新闻与谈话核心台，覆盖时政、财经与生活。",
+            url = "https://stream.rcs.revma.com/pntx1639ntzuv.m4a"
+        ),
+        Station(
+            id = "tw-ufo",
+            name = "飛碟電台 UFO Radio",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 92.1",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "新闻评论",
+            desc = "飞碟联播网核心频率，老牌时事评论、人物专访与谈话节目。",
+            url = "https://stream.rcs.revma.com/em90w4aeewzuv"
+        ),
+        Station(
+            id = "tw-bcc-pop",
+            name = "中廣流行網 I like radio",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "POP",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "知性访谈",
+            desc = "汇集知性访谈、生活资讯与早晚档时事谈话节目的经典华语台。",
+            url = "https://stream.rcs.revma.com/aw9uqyxy2tzuv"
+        ),
+        Station(
+            id = "tw-ic975",
+            name = "IC之音 竹科廣播",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 97.5",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "科技人文",
+            desc = "竹科知名谈话电台，深耕科技趋势、财经洞察与人文艺术对谈。",
+            url = "https://stream.rcs.revma.com/7mnq8rt7k5zuv"
+        ),
+        Station(
+            id = "tw-rti",
+            name = "Rti 中央廣播電臺 華語",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "LIVE",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "国际新闻",
+            desc = "Akamai CDN 线路稳定，聚焦国际视角新闻与深度华语专题。",
+            url = "https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/playlist.m3u8"
+        ),
+        Station(
+            id = "tw-taipei",
+            name = "臺北廣播電臺",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 93.1",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "文化生活",
+            desc = "台北公营广播频道，涵盖市政资讯、文化对谈与生活服务节目。",
+            url = "https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/fm/playlist.m3u8"
+        ),
+        Station(
+            id = "tw-chengsheng",
+            name = "正聲廣播公司",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 104.1",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "综合资讯",
+            desc = "老牌民营广播电台，提供新闻资讯、生活访谈与综合娱乐节目。",
+            url = "https://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live1/playlist.m3u8"
+        ),
+        Station(
+            id = "tw-ner",
+            name = "國立教育廣播電臺 臺北總臺",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM",
+            format = "STREAM",
+            bitrateLabel = "动态流",
+            bitrateNum = null,
+            category = "教育知识",
+            desc = "以教育、文化、科普与人文知识访谈为特色的公共电台。",
+            url = "https://cast.ner.gov.tw/1"
+        ),
+        Station(
+            id = "tw-uni",
+            name = "環宇廣播電台",
+            region = "台湾",
+            regionCode = "TW",
+            freq = "FM 96.7",
+            format = "AAC",
+            bitrateLabel = "动态 / AAC",
+            bitrateNum = null,
+            category = "社区访谈",
+            desc = "聚焦社区故事、生活资讯与轻松人文访谈的华语频道。",
+            url = "https://stream.rcs.revma.com/srn5f9kmwxhvv"
+        ),
+
+        // 中国大陆 (16)
+        Station(
+            id = "cn-cri905",
+            name = "CRI 环球资讯广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 90.5",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "国际资讯",
+            desc = "24 小时国际新闻滚动播报与驻外连线点评，谈话信息密度极高。",
+            url = "https://sk.cri.cn/905.m3u8"
+        ),
+        Station(
+            id = "cn-cnr1",
+            name = "CNR-1 中国之声",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "NEWS",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "全国新闻",
+            desc = "中央人民广播电台主力新闻综合频率，覆盖重大新闻与时事评论。",
+            url = "https://lhttp.qtfm.cn/live/15318317/64k.mp3",
+            backupUrl = "http://ngcdn002.cnr.cn/live/zgzs/index.m3u8"
+        ),
+        Station(
+            id = "cn-cnr2",
+            name = "CNR-2 经济之声",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FIN",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "财经评论",
+            desc = "全国性财经专业广播，聚焦宏观经济、市场动态与企业访谈。",
+            url = "https://ngcdn002.cnr.cn/live/jjzs/index.m3u8"
+        ),
+        Station(
+            id = "cn-yicai",
+            name = "第一财经广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 90.9",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "商业财经",
+            desc = "第一财经官网直链，高质量商业新闻、市场分析与嘉宾对谈。",
+            url = "https://a1live.livecdn.yicai.com/live/yicai_radio.m3u8",
+            backupUrl = "https://lhttp-hw.qtfm.cn/live/276/64k.mp3"
+        ),
+        Station(
+            id = "cn-bj-news",
+            name = "BRTV 北京新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 94.5",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "新闻综合",
+            desc = "北京广播电视台官方直链，聚焦首都时政、民生话题与深度访谈。",
+            url = "https://brtv-radiolive.rbc.cn/alive/fm945.m3u8"
+        ),
+        Station(
+            id = "cn-bj-arts",
+            name = "BRTV 北京文艺广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 87.6",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "文艺脱口秀",
+            desc = "官方直链，融合都市脱口秀、相声曲艺与文化访谈节目。",
+            url = "https://brtv-radiolive.rbc.cn/alive/fm876.m3u8"
+        ),
+        Station(
+            id = "cn-sh-news",
+            name = "上海新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 93.4",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "新闻谈话",
+            desc = "国内口碑极佳的地方新闻频率，以全球视野与民生深度讨论见长。",
+            url = "https://lhttp-hw.qtfm.cn/live/270/64k.mp3"
+        ),
+        Station(
+            id = "cn-sh-csj",
+            name = "上海长三角之声",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 89.9",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "区域财经",
+            desc = "原东广新闻资讯广播，聚焦长三角经济、科技与公共议题对谈。",
+            url = "https://lhttp-hw.qtfm.cn/live/275/64k.mp3"
+        ),
+        Station(
+            id = "cn-zj-news",
+            name = "浙江新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 98.8",
+            format = "HLS",
+            bitrateLabel = "128 kbps",
+            bitrateNum = 128,
+            category = "新闻资讯",
+            desc = "浙江广电官网 128k 高码率线路，声音通透，新闻时评丰富。",
+            url = "http://ali-m-l.cztv.com/channels/lantian/fm988/128k.m3u8"
+        ),
+        Station(
+            id = "cn-zj-voice",
+            name = "浙江之声",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 88.0",
+            format = "HLS",
+            bitrateLabel = "128 kbps",
+            bitrateNum = 128,
+            category = "综合资讯",
+            desc = "浙江广电主力综合台，128k 高码率流，覆盖热点新闻与生活服务。",
+            url = "http://ali-m-l.cztv.com/channels/lantian/fm88/128k.m3u8"
+        ),
+        Station(
+            id = "cn-js-news",
+            name = "江苏新闻综合广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "NEWS",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "新闻综合",
+            desc = "江苏省台新闻综合频道，报道及时，覆盖华东民生与热点讨论。",
+            url = "http://lzlive.vojs.cn/rTyLc36/92/live.m3u8"
+        ),
+        Station(
+            id = "cn-gd-news",
+            name = "广东新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "NEWS",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "新闻资讯",
+            desc = "华南地区权威新闻广播，覆盖大湾区民生热点与政策解读。",
+            url = "https://lhttp.qtfm.cn/live/1254/64k.mp3"
+        ),
+        Station(
+            id = "cn-sz-898",
+            name = "深圳新闻广播 先锋898",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "FM 89.8",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "民生热评",
+            desc = "深圳知名新闻谈话频率，风格明快，互动感与城市资讯密度高。",
+            url = "http://lhttp.qingting.fm/live/1270/64k.mp3"
+        ),
+        Station(
+            id = "cn-sc-news",
+            name = "四川新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "NEWS",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "新闻综合",
+            desc = "西南地区主力新闻广播，提供及时资讯与地方热点对谈。",
+            url = "https://lhttp.qtfm.cn/live/4906/64k.mp3"
+        ),
+        Station(
+            id = "cn-sn-news",
+            name = "陕西新闻广播",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "NEWS",
+            format = "MP3",
+            bitrateLabel = "64 kbps",
+            bitrateNum = 64,
+            category = "新闻综合",
+            desc = "西北地区主力新闻频率，兼具时政报道与人文历史特色。",
+            url = "https://lhttp.qtfm.cn/live/1600/64k.mp3"
+        ),
+        Station(
+            id = "cn-ifeng",
+            name = "凤凰卫视资讯台 音频",
+            region = "中国大陆",
+            regionCode = "CN",
+            freq = "AUDIO",
+            format = "HLS",
+            bitrateLabel = "自适应 / HLS",
+            bitrateNum = null,
+            category = "全球时事",
+            desc = "凤凰资讯台纯音频伴音流，适合随时听全球新闻与评论节目。",
+            url = "http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8"
+        )
+    )
+
+    fun exportM3u(): String = buildString {
+        appendLine("#EXTM3U")
+        stations.forEach { s ->
+            appendLine("#EXTINF:-1 group-title=\"${s.region}华语\",${s.name}")
+            appendLine(s.url)
+        }
+    }
+}
