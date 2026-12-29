@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
     private var isLoading by mutableStateOf(false)
     private var errorText by mutableStateOf<String?>(null)
     private var liveBitrateKbps by mutableStateOf<Int?>(null)
+    private var liveProgram by mutableStateOf<String?>(null)
     private var usingBackup by mutableStateOf(false)
     private var favorites by mutableStateOf<Set<String>>(emptySet())
     private var sleepMinutesLeft by mutableIntStateOf(0)
@@ -77,6 +78,7 @@ class MainActivity : ComponentActivity() {
                     isLoading = isLoading,
                     errorText = errorText,
                     liveBitrateKbps = liveBitrateKbps,
+                    liveProgram = liveProgram,
                     usingBackup = usingBackup,
                     favorites = favorites,
                     sleepMinutesLeft = sleepMinutesLeft,
@@ -121,7 +123,9 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         val token = SessionToken(this, ComponentName(this, RadioPlaybackService::class.java))
-        val future = MediaController.Builder(this, token).buildAsync()
+        val future = MediaController.Builder(this, token)
+            .setListener(controllerListener)
+            .buildAsync()
         controllerFuture = future
         future.addListener({
             if (controllerFuture !== future || future.isCancelled) return@addListener
@@ -181,10 +185,31 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        syncProgramFromExtras(ctrl.sessionExtras)
+        if (liveProgram == null) {
+            liveProgram = RadioPlaybackService.cleanProgramTitle(
+                ctrl.mediaMetadata.title?.toString(),
+                currentStation?.name
+            )
+        }
         isPlaying = ctrl.isPlaying
         isLoading = ctrl.playbackState == Player.STATE_BUFFERING
         if (isPlaying) {
             errorText = null
+        }
+    }
+
+    private fun syncProgramFromExtras(extras: Bundle) {
+        if (!extras.containsKey(RadioPlaybackService.EXTRA_MEDIA_ID)) return
+        val extraMediaId = extras.getString(RadioPlaybackService.EXTRA_MEDIA_ID)
+        if (extraMediaId != null && extraMediaId == currentStation?.id) {
+            liveProgram = extras.getString(RadioPlaybackService.EXTRA_LIVE_PROGRAM)
+        }
+    }
+
+    private val controllerListener = object : MediaController.Listener {
+        override fun onExtrasChanged(controller: MediaController, extras: Bundle) {
+            syncProgramFromExtras(extras)
         }
     }
 
@@ -218,6 +243,17 @@ class MainActivity : ComponentActivity() {
             updateBitrateFromTracks(tracks)
         }
 
+        override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
+            val stationName = currentStation?.name ?: return
+            val candidate = RadioPlaybackService.cleanProgramTitle(
+                mediaMetadata.title?.toString(),
+                stationName
+            )
+            if (candidate != null && liveProgram == null) {
+                liveProgram = candidate
+            }
+        }
+
         override fun onPlayerError(error: PlaybackException) {
             isLoading = false
             isPlaying = false
@@ -229,6 +265,7 @@ class MainActivity : ComponentActivity() {
         currentStation = station
         usingBackup = backup
         liveBitrateKbps = station.bitrateNum
+        liveProgram = null
         errorText = null
         isLoading = true
 
@@ -241,6 +278,8 @@ class MainActivity : ComponentActivity() {
         val streamUrl = if (backup && station.backupUrl != null) station.backupUrl else station.url
         val metadata = MediaMetadata.Builder()
             .setTitle(station.name)
+            .setAlbumTitle(station.name)
+            .setStation(station.name)
             .setArtist("${station.region} · ${station.freq}")
             .build()
 

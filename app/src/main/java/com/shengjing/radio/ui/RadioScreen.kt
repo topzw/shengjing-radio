@@ -38,6 +38,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -100,6 +101,7 @@ fun RadioScreen(
     isLoading: Boolean,
     errorText: String?,
     liveBitrateKbps: Int?,
+    liveProgram: String?,
     usingBackup: Boolean,
     favorites: Set<String>,
     sleepMinutesLeft: Int,
@@ -177,6 +179,7 @@ fun RadioScreen(
                     isLoading = isLoading,
                     errorText = errorText,
                     liveBitrateKbps = liveBitrateKbps,
+                    liveProgram = liveProgram,
                     usingBackup = usingBackup,
                     isFavorite = currentStation?.let { favorites.contains(it.id) } ?: false,
                     onTogglePlayPause = onTogglePlayPause,
@@ -236,6 +239,7 @@ fun RadioScreen(
                     isPlaying = isActive && isPlaying,
                     isFavorite = favorites.contains(station.id),
                     bitrateText = bitrateText,
+                    liveProgram = if (isActive) liveProgram else null,
                     onClick = { onSelectStation(station) },
                     onToggleFavorite = { onToggleFavorite(station.id) }
                 )
@@ -321,6 +325,7 @@ private fun HeroConsoleCard(
     isLoading: Boolean,
     errorText: String?,
     liveBitrateKbps: Int?,
+    liveProgram: String?,
     usingBackup: Boolean,
     isFavorite: Boolean,
     onTogglePlayPause: () -> Unit,
@@ -420,6 +425,35 @@ private fun HeroConsoleCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+
+            if (station != null && !liveProgram.isNullOrBlank()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = GoldMain.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, GoldBright.copy(alpha = 0.35f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.GraphicEq,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = "正在播出 · $liveProgram",
+                            color = GoldLight,
+                            fontSize = 12.sp,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
 
             if (errorText != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -609,6 +643,7 @@ private fun StationCard(
     isPlaying: Boolean,
     isFavorite: Boolean,
     bitrateText: String,
+    liveProgram: String?,
     onClick: () -> Unit,
     onToggleFavorite: () -> Unit
 ) {
@@ -695,6 +730,28 @@ private fun StationCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
+
+            if (!liveProgram.isNullOrBlank()) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.GraphicEq,
+                        contentDescription = null,
+                        tint = GoldBright,
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Text(
+                        text = "正在播出：$liveProgram",
+                        color = GoldLight,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(10.dp))
 
